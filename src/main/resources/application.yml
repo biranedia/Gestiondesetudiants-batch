@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: gestion-etudiants-batch
+
+  # Ne pas passer en mode headless (nécessaire pour Swing)
+  main:
+    headless: false
+
+  # Connexion à la base de données MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/gestion_etudiants?createDatabaseIfNotExist=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Configuration JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update   # crée/modifie les tables automatiquement
+    show-sql: true        # affiche les requêtes SQL dans la console
+    properties:
+      hibernate:
+        format_sql: true  # met en forme les requêtes SQL affichées
+
+  # Configuration Spring Batch
+  batch:
+    jdbc:
+      initialize-schema: always   # crée les tables techniques de Spring Batch
+    job:
+      enabled: false   # n'exécute pas le Job automatiquement au démarrage
